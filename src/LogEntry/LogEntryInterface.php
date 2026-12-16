@@ -43,6 +43,15 @@ interface LogEntryInterface
     public function setContext(ContextInterface $context);
 
     /**
+     * Действие, вызвавшее действие, записанное в этой записи лога.
+     */
+    public function getCaller(): ?ActionInterface;
+
+    public function getCallerLogEntry(): ?LogEntryInterface;
+
+    public function setCaller(?ActionInterface $caller);
+
+    /**
      * Актор, производивший действие.
      */
     public function getActor(): ?ActorInterface;

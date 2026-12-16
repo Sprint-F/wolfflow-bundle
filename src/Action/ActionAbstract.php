@@ -2,7 +2,6 @@
 
 namespace SprintF\Bundle\Wolfflow\Action;
 
-use Psy\Readline\Interactive\Actions\ActionInterface;
 use SprintF\Bundle\Wolfflow\Actor\ActorInterface;
 use SprintF\Bundle\Wolfflow\Actor\ActorProviderInterface;
 use SprintF\Bundle\Wolfflow\Attribute\AsAction;
@@ -169,7 +168,7 @@ abstract class ActionAbstract implements ActionInterface
             ->setEntity($this->getEntity())
             ->setContext($this->getContext())
             ->setActor($this->getActor())
-            ->setCaller($this->getCaller()?->getLogEntry())
+            ->setCaller($this->getCaller())
             ->setStartedAt(new \DateTime('now'))
             ->setResult(ActionResult::PROGRESS)
         ;
@@ -193,8 +192,7 @@ abstract class ActionAbstract implements ActionInterface
         ?EntityInterface $entity = null,
         ?ContextInterface $context = null,
         ?ActionInterface $caller = null,
-    ): ActionResult
-    {
+    ): ActionResult {
         if (null !== $entity) {
             $this->setEntity($entity);
         }

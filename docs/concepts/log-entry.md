@@ -7,6 +7,7 @@
 - [Действие](./action.md), которое производилось
 - [Сущность](./entity.md), над которой производилось действие
 - [Контекст](./context.md) действия
+- [Действие](./action.md), которое вызвало данное действие (опционально)
 - [Актор](./actor.md), производивший действие
 - Дата и время начала выполнения действия
 - Дата и время окончания выполнения действия
@@ -38,6 +39,11 @@
   - <code><b>getContext()</b>: ContextInterface</code>
   - <code><b>setContext(</b>ContextInterface $context<b>)</b></code>
 
+- Методы, задающие и возвращающие вызывающее действие:
+  - <code><b>getCaller()</b>: ?ActionInterface</code>
+  - <code><b>getCallerLogEntry()</b>: ?LogEntryInterface</code>
+  - <code><b>setCaller(</b>?ActionInterface $caller<b>)</b></code>
+
 
 - Методы, задающие и возвращающие [актора](./actor.md), производящего действие:
   - <code><b>getActor()</b>: ?ActorInterface</code>
@@ -68,7 +74,9 @@
 будет представлять собой сущность Doctrine.
 
 Для применения этого трейта нужно создать класс сущности записи в логе, указать таблицу для хранения лога действий 
-и добавить свойства (связи) `$entity` и `$actor`.
+и добавить свойства (связи) `$entity`, `$actor` и `$callerLogEntry`. Свойство `$caller` должно ссылаться на сущность записи лога
+вызывающего действия.
+При необходимости настройте маппинг в Doctrine, чтобы указать конкретный класс записи лога.
 
 Типовая схема применения этого трейта, в случае если [сущностью](./entity.md), над которой будут выполняться действия, 
 будет, к примеру, заказ в интернет-магазине (`Order`), а [актором](./actor.md) - пользователь приложения (`User`), 
@@ -97,7 +105,11 @@ class OrderLogEntry implements LogEntryInterface
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(name: '__user_id', referencedColumnName: '__id', nullable: true)]
-    protected ?User $actor = null;
+    private ?User $actor = null;
+    
+    #[ORM\ManyToOne(targetEntity: OrderLogEntry::class)]
+    #[ORM\JoinColumn(name: '__caller_log_id', nullable: true)]
+    private ?LogEntryInterface $callerLogEntry = null;
 }
 ```
 В данном примере опущен вопрос с первичным ключом записи в логе. Его нужно решить самостоятельно, сообразно политике первичных ключей в вашем приложении.

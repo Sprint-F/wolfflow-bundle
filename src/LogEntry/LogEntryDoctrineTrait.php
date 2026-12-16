@@ -12,8 +12,11 @@ use SprintF\Bundle\Wolfflow\Entity\EntityInterface;
 /**
  * Базовая реализация сущности LogEntry для Doctrine.
  *
- * Не забудьте добавить свойство $entity, указывающую на сущность, для которой записывается лог действий,
- * и свойство $actor, связывающее действие с тем, кто его произвел.
+ * Не забудьте добавить:
+ *
+ * @property ?EntityInterface   $entity         Свойство, указывающую на сущность, для которой записывается лог действий
+ * @property ?ActorInterface    $actor          Свойство, связывающее данную запись в логе с тем, кто произвел действие
+ * @property ?LogEntryInterface $callerLogEntry Свойство, связывающее данную запись в логе с записью вызывающего действия
  */
 trait LogEntryDoctrineTrait // implements LogEntryInterface
 {
@@ -89,6 +92,30 @@ trait LogEntryDoctrineTrait // implements LogEntryInterface
     {
         $this->context = $context;
         $this->contextInDb = $context->jsonSerialize();
+
+        return $this;
+    }
+
+    private ?ActionInterface $caller = null;
+
+    #[ORM\ManyToOne(targetEntity: LogEntryInterface::class)]
+    #[ORM\JoinColumn(name: 'caller_log_id', nullable: true)]
+    private ?LogEntryInterface $callerLogEntry = null;
+
+    public function getCaller(): ?ActionInterface
+    {
+        return $this->caller;
+    }
+
+    public function getCallerLogEntry(): ?LogEntryInterface
+    {
+        return $this->caller ? $this->caller->getLogEntry() : ($this->callerLogEntry ?? null);
+    }
+
+    public function setCaller(?ActionInterface $caller): self
+    {
+        $this->caller = $caller;
+        $this->callerLogEntry = $caller?->getLogEntry();
 
         return $this;
     }
