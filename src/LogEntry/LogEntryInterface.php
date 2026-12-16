@@ -14,6 +14,13 @@ use SprintF\Bundle\Wolfflow\Entity\EntityInterface;
 interface LogEntryInterface
 {
     /**
+     * Уникальный идентификатор записи в логе.
+     * Может быть строкой или числом.
+     * null предусматривается на случай "новой" записи, еще не получившей идентификатор.
+     */
+    public function getLogEntryId(): int|string|\Stringable|null;
+
+    /**
      * Действие, которое производилось над сущностью.
      */
     public function getAction(): ActionInterface;

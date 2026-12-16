@@ -119,6 +119,20 @@ trait ActionLogEntryDoctrineTrait
             $qb->setValue($column, $qb->createNamedParameter(null));
         }
 
+        $column = $metadata->getSingleAssociationJoinColumnName('callerLogEntry');
+        if (null !== $logEntry->getCallerLogEntry()) {
+            $callerMetadata = $this->em->getClassMetadata(get_class($logEntry->getCallerLogEntry()));
+            $type = $callerMetadata->getTypeOfField($callerMetadata->getSingleIdentifierFieldName());
+            $qb->setValue($column, $qb->createNamedParameter(
+                $connection->convertToDatabaseValue(
+                    $logEntry->getCallerLogEntry()->getLogEntryId(),
+                    $type
+                )
+            ));
+        } else {
+            $qb->setValue($column, $qb->createNamedParameter(null));
+        }
+
         $column = $metadata->getColumnName('startedAt');
         $type = $metadata->getTypeOfField('startedAt');
         $qb->setValue($column, $qb->createNamedParameter(

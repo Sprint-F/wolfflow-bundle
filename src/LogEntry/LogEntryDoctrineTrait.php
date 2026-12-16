@@ -17,9 +17,16 @@ use SprintF\Bundle\Wolfflow\Entity\EntityInterface;
  * @property ?EntityInterface   $entity         Свойство, указывающую на сущность, для которой записывается лог действий
  * @property ?ActorInterface    $actor          Свойство, связывающее данную запись в логе с тем, кто произвел действие
  * @property ?LogEntryInterface $callerLogEntry Свойство, связывающее данную запись в логе с записью вызывающего действия
+ *
+ * И решите вопрос с идентификатором данной сущности.
  */
 trait LogEntryDoctrineTrait // implements LogEntryInterface
 {
+    public function getLogEntryId(): int|string|\Stringable|null
+    {
+        return $this->id;
+    }
+
     private ?ActionInterface $action = null;
 
     #[ORM\Column(name: 'action_class', type: 'string', length: 160, nullable: false)]
