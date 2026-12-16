@@ -24,9 +24,9 @@ trait StatusDoctrineTrait
         return $this->getEntity()->getLogEntries()->exists(function ($key, LogEntryInterface $logEntry) use ($actionClass, $actor) {
             if (null === $actor) {
                 return $actionClass === $logEntry->getActionClass();
-            } else {
-                return $actionClass === $logEntry->getActionClass() && $actor === $logEntry->getActor();
             }
+
+            return $actionClass === $logEntry->getActionClass() && $actor === $logEntry->getActor();
         });
     }
 
@@ -40,9 +40,9 @@ trait StatusDoctrineTrait
         return $this->getEntity()->getLogEntries()->exists(function ($key, LogEntryInterface $logEntry) use ($actionClass, $actor) {
             if (null === $actor) {
                 return $actionClass === $logEntry->getActionClass() && ActionResult::SUCCESS === $logEntry->getResult();
-            } else {
-                return $actionClass === $logEntry->getActionClass() && ActionResult::SUCCESS === $logEntry->getResult() && $actor === $logEntry->getActor();
             }
+
+            return $actionClass === $logEntry->getActionClass() && ActionResult::SUCCESS === $logEntry->getResult() && $actor === $logEntry->getActor();
         });
     }
 
@@ -56,9 +56,9 @@ trait StatusDoctrineTrait
         return $this->getEntity()->getLogEntries()->exists(function ($key, LogEntryInterface $logEntry) use ($actionClass, $actor) {
             if (null === $actor) {
                 return $actionClass === $logEntry->getActionClass() && ActionResult::FAIL === $logEntry->getResult();
-            } else {
-                return $actionClass === $logEntry->getActionClass() && ActionResult::FAIL === $logEntry->getResult() && $actor === $logEntry->getActor();
             }
+
+            return $actionClass === $logEntry->getActionClass() && ActionResult::FAIL === $logEntry->getResult() && $actor === $logEntry->getActor();
         });
     }
 
@@ -72,9 +72,9 @@ trait StatusDoctrineTrait
         $actionLogEntries = $this->getEntity()->getLogEntries()->filter(function (LogEntryInterface $logEntry) use ($actionClass, $actor) {
             if (null === $actor) {
                 return $actionClass === $logEntry->getActionClass();
-            } else {
-                return $actionClass === $logEntry->getActionClass() && $actor === $logEntry->getActor();
             }
+
+            return $actionClass === $logEntry->getActionClass() && $actor === $logEntry->getActor();
         })->toArray();
         if (empty($actionLogEntries)) {
             return false;
@@ -97,9 +97,9 @@ trait StatusDoctrineTrait
         $actionLogEntries = $this->getEntity()->getLogEntries()->filter(function (LogEntryInterface $logEntry) use ($actionClass, $actor) {
             if (null === $actor) {
                 return $actionClass === $logEntry->getActionClass();
-            } else {
-                return $actionClass === $logEntry->getActionClass() && $actor === $logEntry->getActor();
             }
+
+            return $actionClass === $logEntry->getActionClass() && $actor === $logEntry->getActor();
         })->toArray();
         if (empty($actionLogEntries)) {
             return false;

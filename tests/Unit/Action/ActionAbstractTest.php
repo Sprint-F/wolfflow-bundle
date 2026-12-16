@@ -16,7 +16,7 @@ class TestWorkflowFooInActionAbstractTest extends WorkflowAbstract
 {
 }
 
-#[AsAction(workflow: 'foo')]
+#[AsAction(workflow: 'foo', name: 'test.action')]
 class TestAction extends ActionAbstract
 {
     use ActionLogEntryNullTrait;

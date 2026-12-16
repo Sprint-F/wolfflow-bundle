@@ -85,5 +85,4 @@ class StatusAbstractTest extends \Codeception\Test\Unit
 
         $this->assertSame('foo', $status->getWorkflowName());
     }
-
 }
