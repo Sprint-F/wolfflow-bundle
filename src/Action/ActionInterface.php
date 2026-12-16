@@ -52,6 +52,16 @@ interface ActionInterface
     public function getContext(): ContextInterface;
 
     /**
+     * Действие, которое вызвало данное действие.
+     */
+    public function setCaller(?ActionInterface $caller);
+
+    /**
+     * Действие, которое вызвало данное действие.
+     */
+    public function getCaller(): ?ActionInterface;
+
+    /**
      * Актор, то есть тот, кто производит данное действие.
      * Чаще всего это будет текущий авторизованный пользователь приложения.
      */

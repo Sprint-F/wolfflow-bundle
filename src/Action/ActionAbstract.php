@@ -2,6 +2,7 @@
 
 namespace SprintF\Bundle\Wolfflow\Action;
 
+use Psy\Readline\Interactive\Actions\ActionInterface;
 use SprintF\Bundle\Wolfflow\Actor\ActorInterface;
 use SprintF\Bundle\Wolfflow\Actor\ActorProviderInterface;
 use SprintF\Bundle\Wolfflow\Attribute\AsAction;
@@ -39,6 +40,11 @@ abstract class ActionAbstract implements ActionInterface
      * Контекст действия.
      */
     protected ContextInterface $context;
+
+    /**
+     * Действие, которое вызвало данное действие.
+     */
+    protected ?ActionInterface $caller = null;
 
     /**
      * Используется в Dependency Injection. Именно поэтому public.
@@ -124,6 +130,18 @@ abstract class ActionAbstract implements ActionInterface
         return $this->context;
     }
 
+    public function setCaller(?ActionInterface $caller): static
+    {
+        $this->caller = $caller;
+
+        return $this;
+    }
+
+    public function getCaller(): ?ActionInterface
+    {
+        return $this->caller;
+    }
+
     public function setActor(?ActorInterface $actor): static
     {
         $this->actor = $actor;
@@ -151,6 +169,7 @@ abstract class ActionAbstract implements ActionInterface
             ->setEntity($this->getEntity())
             ->setContext($this->getContext())
             ->setActor($this->getActor())
+            ->setCaller($this->getCaller()?->getLogEntry())
             ->setStartedAt(new \DateTime('now'))
             ->setResult(ActionResult::PROGRESS)
         ;
@@ -170,7 +189,11 @@ abstract class ActionAbstract implements ActionInterface
         $this->logEntry = $this->updateLogEntry($this->logEntry);
     }
 
-    public function __invoke(?EntityInterface $entity = null, ?ContextInterface $context = null): ActionResult
+    public function __invoke(
+        ?EntityInterface $entity = null,
+        ?ContextInterface $context = null,
+        ?ActionInterface $caller = null,
+    ): ActionResult
     {
         if (null !== $entity) {
             $this->setEntity($entity);
@@ -178,6 +201,10 @@ abstract class ActionAbstract implements ActionInterface
 
         if (null !== $context) {
             $this->setContext($context);
+        }
+
+        if (null !== $caller) {
+            $this->setCaller($caller);
         }
 
         $this->start();
