@@ -105,32 +105,30 @@ trait ActionLogEntryDoctrineTrait
             )
         ));
 
-        $column = $metadata->getSingleAssociationJoinColumnName('actor');
-        if (null !== $logEntry->getActor()) {
-            $actorMetadata = $this->em->getClassMetadata(get_class($logEntry->getActor()));
-            $type = $actorMetadata->getTypeOfField($actorMetadata->getSingleIdentifierFieldName());
-            $qb->setValue($column, $qb->createNamedParameter(
-                $connection->convertToDatabaseValue(
-                    $logEntry->getActor()->getActorId(),
-                    $type
-                )
-            ));
-        } else {
-            $qb->setValue($column, $qb->createNamedParameter(null));
+        $actor = $logEntry->getActor();
+        if (null !== $actor || $metadata->hasAssociation('actor')) {
+            $column = $metadata->getSingleAssociationJoinColumnName('actor');
+            $actorId = null;
+            if (null !== $actor) {
+                $actorMetadata = $this->em->getClassMetadata(get_class($actor));
+                $type = $actorMetadata->getTypeOfField($actorMetadata->getSingleIdentifierFieldName());
+                $actorId = $connection->convertToDatabaseValue($actor->getActorId(), $type);
+            }
+
+            $qb->setValue($column, $qb->createNamedParameter($actorId));
         }
 
-        $column = $metadata->getSingleAssociationJoinColumnName('callerLogEntry');
-        if (null !== $logEntry->getCallerLogEntry()) {
-            $callerMetadata = $this->em->getClassMetadata(get_class($logEntry->getCallerLogEntry()));
-            $type = $callerMetadata->getTypeOfField($callerMetadata->getSingleIdentifierFieldName());
-            $qb->setValue($column, $qb->createNamedParameter(
-                $connection->convertToDatabaseValue(
-                    $logEntry->getCallerLogEntry()->getLogEntryId(),
-                    $type
-                )
-            ));
-        } else {
-            $qb->setValue($column, $qb->createNamedParameter(null));
+        $callerLogEntry = $logEntry->getCallerLogEntry();
+        if (null !== $callerLogEntry || $metadata->hasAssociation('callerLogEntry')) {
+            $column = $metadata->getSingleAssociationJoinColumnName('callerLogEntry');
+            $callerLogEntryId = null;
+            if (null !== $callerLogEntry) {
+                $callerMetadata = $this->em->getClassMetadata(get_class($callerLogEntry));
+                $type = $callerMetadata->getTypeOfField($callerMetadata->getSingleIdentifierFieldName());
+                $callerLogEntryId = $connection->convertToDatabaseValue($callerLogEntry->getLogEntryId(), $type);
+            }
+
+            $qb->setValue($column, $qb->createNamedParameter($callerLogEntryId));
         }
 
         $column = $metadata->getColumnName('startedAt');
